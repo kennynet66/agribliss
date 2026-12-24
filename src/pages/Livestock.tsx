@@ -10,46 +10,10 @@ import {
   Baby
 } from "lucide-react";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { useState } from "react";
 
 export default function Livestock() {
-  const animals = [
-    {
-      id: "COW-001",
-      name: "Bessie",
-      type: "Holstein Cow",
-      age: "3 years",
-      health: "Excellent",
-      lastCheckup: "July 10, 2024",
-      breeding: "Not Breeding",
-      weight: "1,200 lbs",
-      location: "Barn A, Stall 5",
-      vaccinations: "Up to date"
-    },
-    {
-      id: "COW-002", 
-      name: "Daisy",
-      type: "Jersey Cow",
-      age: "5 years",
-      health: "Good",
-      lastCheckup: "July 8, 2024",
-      breeding: "Pregnant - Due Sept 15",
-      weight: "950 lbs",
-      location: "Barn A, Stall 12",
-      vaccinations: "Due in 2 weeks"
-    },
-    {
-      id: "PIG-001",
-      name: "Wilbur",
-      type: "Yorkshire Pig",
-      age: "2 years",
-      health: "Fair",
-      lastCheckup: "July 12, 2024",
-      breeding: "Not Breeding",
-      weight: "280 lbs",
-      location: "Pig Pen 3",
-      vaccinations: "Up to date"
-    }
-  ];
+  const [animals, setAnimals ] = useState([]);
 
   const getHealthColor = (health: string) => {
     switch (health) {
@@ -223,6 +187,21 @@ export default function Livestock() {
           </Card>
         ))}
       </div>
+      {animals.length <= 0 && (
+        <div className="flex flex-col items-center justify-center py-12 text-center">
+          <img
+            src="/empty_box.png"
+            alt="No items"
+            className="w-52 h-auto opacity-80 mb-5"
+          />
+          <h1 className="text-xl font-semibold text-muted-foreground">
+            No livestock yet
+          </h1>
+          <p className="text-sm text-muted-foreground mt-2">
+            Animals you add will appear here.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
